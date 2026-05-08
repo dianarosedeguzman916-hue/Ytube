@@ -13,7 +13,6 @@ import { HiOutlinePlus } from "react-icons/hi"
 import { FaUserCircle, FaYoutube } from "react-icons/fa"
 import { MdOutlineFileUpload } from "react-icons/md"
 import { GoBroadcast } from "react-icons/go"
-import { FiEdit3 } from "react-icons/fi"
 
 function Navbar({ sidebarExtended, setSidebarExtended }) {
   const dispatch = useDispatch()
@@ -160,13 +159,6 @@ function Navbar({ sidebarExtended, setSidebarExtended }) {
                   Go Live
                 </button>
 
-                <button
-                  onClick={() => alert("Create Post not implemented yet")}
-                  className="w-full flex items-center gap-3 px-4 py-2 hover:bg-[#8adaf5] text-left"
-                >
-                  <FiEdit3 size={18} />
-                  Create Post
-                </button>
 
               </div>
             )}

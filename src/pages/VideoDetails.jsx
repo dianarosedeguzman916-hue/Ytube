@@ -49,7 +49,6 @@ const Video = (props) => {
   )
 }
 
-// MAIN COMPONENT
 function VideoDetails() {
   const { sidebarExtend } = useSelector((state) => state.category)
   const dispatch = useDispatch()
@@ -108,7 +107,6 @@ function VideoDetails() {
   return (
     <div className="bg-white min-h-screen text-black">
 
-      {/* MAIN CONTAINER WITH SIDEBAR ADJUST */}
       <div
         className={`
           pt-20 px-4 lg:flex lg:gap-6 transition-all duration-300
@@ -116,10 +114,10 @@ function VideoDetails() {
         `}
       >
 
-        {/* LEFT SIDE */}
+        {/* LEFT */}
         <div className="w-full lg:max-w-[850px]">
 
-          {/* VIDEO PLAYER */}
+          {/* VIDEO */}
           <div className="w-full h-[240px] sm:h-[320px] lg:h-[430px]">
             <ReactPlayer
               width="100%"
@@ -144,29 +142,65 @@ function VideoDetails() {
               {videoDetails?.snippet?.channelTitle}
             </h5>
 
+            {/* 👍 👎 UI FIXED (SAME STYLE) */}
             <div className="flex gap-3 items-center">
 
+              {/* LIKE */}
               <button
-                onClick={() =>
-                  isAuthenticated ? dispatch(toggleLike(id)) : alert('Login first')
-                }
-                className="flex items-center gap-2 px-3 py-2 bg-gray-100 rounded-full hover:bg-gray-200"
+                onClick={() => {
+                  if (!isAuthenticated) return alert('Login first')
+                  if (isLiked) dispatch(toggleLike(id))
+                  else {
+                    if (isUnliked) dispatch(toggleUnlike(id))
+                    dispatch(toggleLike(id))
+                  }
+                }}
+                className="
+                  flex items-center gap-2 px-4 py-2
+                  bg-gray-100 rounded-full
+                  hover:bg-gray-200 transition
+                  text-sm font-medium
+                "
               >
-                {isLiked ? <FaThumbsUp className="text-blue-600" /> : <FiThumbsUp />}
-                <span className="text-sm">
+                {isLiked ? (
+                  <FaThumbsUp className="text-blue-600" />
+                ) : (
+                  <FiThumbsUp />
+                )}
+
+                <span>
                   {convertToInternationalCurrencySystem(
                     (videoDetails?.statistics?.likeCount || 0) + likeCount
                   )}
                 </span>
               </button>
 
+              {/* DISLIKE (NOW SAME UI AS LIKE) */}
               <button
-                onClick={() =>
-                  isAuthenticated ? dispatch(toggleUnlike(id)) : alert('Login first')
-                }
-                className="flex items-center gap-2 px-3 py-2 bg-gray-100 rounded-full hover:bg-gray-200"
+                onClick={() => {
+                  if (!isAuthenticated) return alert('Login first')
+                  if (isUnliked) dispatch(toggleUnlike(id))
+                  else {
+                    if (isLiked) dispatch(toggleLike(id))
+                    dispatch(toggleUnlike(id))
+                  }
+                }}
+                className="
+                  flex items-center gap-2 px-4 py-2
+                  bg-gray-100 rounded-full
+                  hover:bg-gray-200 transition
+                  text-sm font-medium
+                "
               >
-                {isUnliked ? <FaThumbsDown className="text-blue-600" /> : <FiThumbsDown />}
+                {isUnliked ? (
+                  <FaThumbsDown className="text-blue-600" />
+                ) : (
+                  <FiThumbsDown />
+                )}
+
+                <span>
+                  {convertToInternationalCurrencySystem(unlikeCount || 0)}
+                </span>
               </button>
 
               <span className="text-sm text-gray-600">
@@ -222,9 +256,10 @@ function VideoDetails() {
               ))}
             </div>
           </div>
+
         </div>
 
-        {/* RIGHT SIDE */}
+        {/* RIGHT */}
         <div className="mt-10 lg:mt-0 flex flex-col gap-4">
           {relatedVideos?.map((e, index) => (
             <Video

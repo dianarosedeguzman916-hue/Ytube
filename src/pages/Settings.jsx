@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
@@ -11,100 +11,137 @@ function Settings() {
   const [notifications, setNotifications] = useState(true);
   const [autoplay, setAutoplay] = useState(true);
 
-  if (!isAuthenticated) {
-    navigate('/login');
-    return null;
-  }
+  // ✅ FIX: redirect properly
+  useEffect(() => {
+    if (!isAuthenticated) {
+      navigate('/login');
+    }
+  }, [isAuthenticated, navigate]);
+
+  if (!isAuthenticated) return null;
 
   return (
     <>
-      <div className={`sm:hidden overlayEffect ${sidebarExtend ? "block" : "hidden"}`}></div>
-      <div className={`pl-0 ${sidebarExtend ? "sm:pl-[180px]" : "sm:pl-[70px]"} pt-20 mx-3 sm:ml-4 md:pr-[28px] lg:pr-14 max-w-[100%]`}>
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">Settings</h2>
+      {/* OVERLAY */}
+      <div className={`sm:hidden overlayEffect ${sidebarExtend ? "block" : "hidden"}`} />
 
-        {/* Account Section */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">Account</h3>
-          <div className="flex items-center gap-x-4 mb-4">
-            <div className="w-14 h-14 rounded-full bg-indigo-600 flex items-center justify-center text-white text-xl font-bold">
-              {user?.email ? user.email[0].toUpperCase() : 'U'}
+      {/* PAGE */}
+      <div
+        className={`pt-20 px-4 transition-all duration-300 max-w-[1200px] mx-auto
+        ${sidebarExtend ? "sm:pl-[220px]" : "sm:pl-[90px]"}`}
+      >
+
+        {/* TITLE */}
+        <h2 className="text-2xl font-semibold text-gray-900 mb-6">
+          Settings
+        </h2>
+
+        {/* ACCOUNT */}
+        <div className="bg-white rounded-xl shadow-sm border p-6 mb-6">
+          <h3 className="text-lg font-semibold mb-4">Account</h3>
+
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 rounded-full bg-[#44a6c6] flex items-center justify-center text-white text-xl font-bold">
+              {user?.email?.charAt(0).toUpperCase() || 'U'}
             </div>
+
             <div>
-              <p className="font-medium text-gray-900">{user?.email || 'User'}</p>
-              <p className="text-sm text-gray-500">Free Plan</p>
+              <p className="font-medium text-gray-900">
+                {user?.email || 'User'}
+              </p>
+              <p className="text-sm text-gray-500">
+                Free Plan
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Preferences Section */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">Preferences</h3>
+        {/* PREFERENCES */}
+        <div className="bg-white rounded-xl shadow-sm border p-6 mb-6">
+          <h3 className="text-lg font-semibold mb-4">Preferences</h3>
 
-          <div className="flex items-center justify-between py-3 border-b border-gray-100">
+          {/* DARK MODE */}
+          <div className="flex items-center justify-between py-3 border-b">
             <div>
-              <p className="font-medium text-gray-800">Dark Mode</p>
-              <p className="text-sm text-gray-500">Switch between light and dark themes</p>
+              <p className="font-medium">Dark Mode</p>
+              <p className="text-sm text-gray-500">Switch themes</p>
             </div>
+
             <button
               onClick={() => setDarkMode(!darkMode)}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${darkMode ? 'bg-indigo-600' : 'bg-gray-300'}`}
+              className={`w-11 h-6 flex items-center rounded-full p-1 transition
+                ${darkMode ? "bg-[#44a6c6]" : "bg-gray-300"}`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${darkMode ? 'translate-x-6' : 'translate-x-1'}`}
+                className={`w-4 h-4 bg-white rounded-full transition
+                ${darkMode ? "translate-x-5" : "translate-x-0"}`}
               />
             </button>
           </div>
 
-          <div className="flex items-center justify-between py-3 border-b border-gray-100">
+          {/* NOTIFICATIONS */}
+          <div className="flex items-center justify-between py-3 border-b">
             <div>
-              <p className="font-medium text-gray-800">Notifications</p>
-              <p className="text-sm text-gray-500">Receive alerts for new uploads and comments</p>
+              <p className="font-medium">Notifications</p>
+              <p className="text-sm text-gray-500">Alerts for activity</p>
             </div>
+
             <button
               onClick={() => setNotifications(!notifications)}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${notifications ? 'bg-indigo-600' : 'bg-gray-300'}`}
+              className={`w-11 h-6 flex items-center rounded-full p-1 transition
+                ${notifications ? "bg-[#44a6c6]" : "bg-gray-300"}`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${notifications ? 'translate-x-6' : 'translate-x-1'}`}
+                className={`w-4 h-4 bg-white rounded-full transition
+                ${notifications ? "translate-x-5" : "translate-x-0"}`}
               />
             </button>
           </div>
 
+          {/* AUTOPLAY */}
           <div className="flex items-center justify-between py-3">
             <div>
-              <p className="font-medium text-gray-800">Autoplay</p>
-              <p className="text-sm text-gray-500">Automatically play next recommended video</p>
+              <p className="font-medium">Autoplay</p>
+              <p className="text-sm text-gray-500">Next video auto play</p>
             </div>
+
             <button
               onClick={() => setAutoplay(!autoplay)}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${autoplay ? 'bg-indigo-600' : 'bg-gray-300'}`}
+              className={`w-11 h-6 flex items-center rounded-full p-1 transition
+                ${autoplay ? "bg-[#44a6c6]" : "bg-gray-300"}`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${autoplay ? 'translate-x-6' : 'translate-x-1'}`}
+                className={`w-4 h-4 bg-white rounded-full transition
+                ${autoplay ? "translate-x-5" : "translate-x-0"}`}
               />
             </button>
           </div>
         </div>
 
-        {/* Privacy Section */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">Privacy</h3>
-          <div className="space-y-3">
-            <button className="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-50 text-gray-700 font-medium transition">
+        {/* PRIVACY */}
+        <div className="bg-white rounded-xl shadow-sm border p-6">
+          <h3 className="text-lg font-semibold mb-4">Privacy</h3>
+
+          <div className="space-y-2">
+
+            <button className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100">
               Manage watch history
             </button>
-            <button className="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-50 text-gray-700 font-medium transition">
+
+            <button className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100">
               Clear search history
             </button>
-            <button className="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-50 text-red-600 font-medium transition">
+
+            <button className="w-full text-left px-3 py-2 rounded-lg text-red-600 hover:bg-red-50">
               Delete account
             </button>
+
           </div>
         </div>
+
       </div>
     </>
   );
 }
 
 export default Settings;
-
